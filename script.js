@@ -47,11 +47,26 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.textContent = 'Enrolling...';
             btn.disabled = true;
             
-            // Simulating API call
+            // Processing form data
             setTimeout(() => {
                 btn.textContent = 'Successfully Enrolled!';
                 btn.style.backgroundColor = '#10B981'; // Success green
                 btn.style.borderColor = '#10B981';
+                
+                // Get form data
+                const name = document.getElementById('name').value;
+                const phone = document.getElementById('phone').value;
+                const courseSelect = document.getElementById('course');
+                const course = courseSelect.options[courseSelect.selectedIndex].text;
+                
+                // Format WhatsApp message
+                const message = `Hello! I would like to enroll in Invest in Kids.\n\nName: ${name}\nPhone: ${phone}\nCourse: ${course}`;
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappUrl = `https://wa.me/77081486845?text=${encodedMessage}`;
+                
+                // Redirect user
+                window.open(whatsappUrl, '_blank');
+                
                 form.reset();
                 
                 setTimeout(() => {
@@ -60,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     btn.style.backgroundColor = '';
                     btn.style.borderColor = '';
                 }, 3000);
-            }, 1500);
+            }, 500);
         });
     }
 
